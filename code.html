@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PinkCart 🛍️</title>
+
+<style>
+body {
+  font-family: "Comic Sans MS", Arial, sans-serif;
+  background: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+.hidden { display: none; }
+
+h1 { color: #ff5fa2; }
+
+input {
+  padding: 10px;
+  margin: 10px;
+  width: 80%;
+  max-width: 300px;
+  border-radius: 10px;
+  border: 1px solid #ffb6d9;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #ff5fa2;
+  color: white;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+#valentine {
+  background: linear-gradient(#ffe6f0, #ffffff);
+  min-height: 100vh;
+  padding-top: 60px;
+}
+
+.angry { font-size: 40px; }
+</style>
+</head>
+
+<body>
+
+<!-- Shopping Home -->
+<div id="shop">
+  <h1>🛍️ PinkCart</h1>
+  <p>Your favorite cute shopping destination 💕</p>
+  <button onclick="openShopLogin()">Sign Up / Login</button>
+</div>
+
+<!-- Shopping Login -->
+<div id="shopLogin" class="hidden">
+  <h1>Shop Login</h1>
+  <input id="shopUser" placeholder="Username">
+  <input id="shopPass" type="password" placeholder="Password">
+  <button onclick="checkShop()">Login</button>
+  <p id="shopError"></p>
+</div>
+
+<!-- Secret Login -->
+<div id="secretLogin" class="hidden">
+  <h1>Login 💗</h1>
+  <p>Hint for username: our first date 💭</p>
+  <p>Hint for password: I Love this so much 💖</p>
+
+  <input id="secretUser" placeholder="Username">
+  <input id="secretPass" type="password" placeholder="Password">
+  <button onclick="checkSecret()">Login</button>
+
+  <p id="secretError"></p>
+</div>
+
+<!-- Valentine Page -->
+<div id="valentine" class="hidden">
+  <h1>💘 Will you be my Valentine? 💘</h1>
+
+  <button onclick="yes()">YES 💖</button>
+  <button onclick="no()">NO 😒</button>
+
+  <p id="result"></p>
+</div>
+
+<script>
+let attempts = 0;
+let audioCtx;
+let musicInterval;
+
+function openShopLogin() {
+  document.getElementById("shop").classList.add("hidden");
+  document.getElementById("shopLogin").classList.remove("hidden");
+}
+
+function checkShop() {
+  let u = document.getElementById("shopUser").value;
+  let p = document.getElementById("shopPass").value;
+
+  if (u === "admin" && p === "admin") {
+    document.getElementById("shopLogin").classList.add("hidden");
+    document.getElementById("secretLogin").classList.remove("hidden");
+  } else {
+    document.getElementById("shopError").innerText = "Invalid login 😒";
+  }
+}
+
+function checkSecret() {
+  let u = document.getElementById("secretUser").value;
+  let p = document.getElementById("secretPass").value;
+  let err = document.getElementById("secretError");
+
+  if (u === "Tankbund" && p === "Sathvik") {
+    document.getElementById("secretLogin").classList.add("hidden");
+    document.getElementById("valentine").classList.remove("hidden");
+    startCuteMusic();
+  } else {
+    attempts++;
+    if (attempts >= 3) {
+      err.innerHTML = "u stupid 😤<br>Username: <b>Tankbund</b><br>Password: <b>Sathvik</b>";
+    } else {
+      err.innerText = "Wrong 😒 Try again";
+    }
+  }
+}
+
+/* 🎵 Cute background music */
+function startCuteMusic() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  musicInterval = setInterval(() => {
+    playNote(523.25, 0.15); // C
+    setTimeout(() => playNote(659.25, 0.15), 200); // E
+    setTimeout(() => playNote(783.99, 0.15), 400); // G
+  }, 2000);
+}
+
+function playNote(freq, duration) {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.frequency.value = freq;
+  osc.type = "sine";
+
+  gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function yes() {
+  document.getElementById("result").innerHTML =
+    "You have chosen the correct answer 🥰💖✨<br>Hey your highness soo thanks for saying yes and making me happiest person alive. I LOVE U I will make sure we both have blast on our first valentines day. I still cant believe we are celebrating this together.I did coding after years so dont mind if its not upto the mark 💕🌸💘";
+}
+
+function no() {
+  document.getElementById("result").innerHTML =
+    "<span class='angry'>🥺🥺🥺</span><br>Wrong answer. Nek naa medha frema ledhu";
+}
+</script>
+
+</body>
+</html>
